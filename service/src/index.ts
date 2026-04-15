@@ -28,7 +28,7 @@ const main = async () => {
 async function checkHandleRoute(
   pds: PDS,
   req: ExpressRequest,
-  res: ExpressResponse
+  res: ExpressResponse,
 ) {
   try {
     const { domain } = req.query;
@@ -42,7 +42,7 @@ async function checkHandleRoute(
       return res.json({ success: true });
     }
     const isHostedHandle = pds.ctx.cfg.identity.serviceHandleDomains.find(
-      (avail) => domain.endsWith(avail)
+      (avail) => domain.endsWith(avail),
     );
     if (!isHostedHandle) {
       return res.status(400).json({
@@ -50,7 +50,7 @@ async function checkHandleRoute(
         message: "handles are not provided on this domain",
       });
     }
-    const account = await pds.ctx.accountManager.getAccount(domain);
+    const account = await pds.ctx.accountManager.getAccount(domain as any);
     if (!account) {
       return res.status(404).json({
         error: "NotFound",
