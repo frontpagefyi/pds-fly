@@ -1,6 +1,7 @@
 version: "3"
 services:
   pds:
+    container_name: pds-fly-pds
     build:
       dockerfile: ./Dockerfile
     env_file:
@@ -8,3 +9,15 @@ services:
       - ./.env
     volumes:
       - ./pdsdata:/pds
+
+  rustfs:
+    container_name: pds-fly-rustfs
+    image: rustfs/rustfs:1.0.0-alpha.73
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfsdata:/data
+
+volumes:
+  rustfsdata:

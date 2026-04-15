@@ -5,14 +5,26 @@ import type {
   Request as ExpressRequest,
   Response as ExpressResponse,
 } from "express";
+import { readBackupEnv, scheduleBackup } from "./backup.ts";
 
 const main = async () => {
   const env = readEnv();
+  if (!env.dataDirectory) {
+    throw new Error("dataDirectory is not set in environment variables.");
+  }
+  // Backup every day at 2am
+  scheduleBackup({
+    ...readBackupEnv(),
+    path: env.dataDirectory,
+  });
+
   env.version ||= pkg.version;
   const cfg = envToCfg(env);
   const secrets = envToSecrets(env);
+
   const pds = await PDS.create(cfg, secrets);
   await pds.start();
+
   httpLogger.info("pds has started");
   pds.app.get("/tls-check", (req, res) => {
     checkHandleRoute(pds, req, res);

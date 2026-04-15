@@ -7,8 +7,9 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     // For strip types support
-    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
+    "isolatedModules": true,
     "checkJs": true,
     "allowJs": true,
     "noUncheckedIndexedAccess": true
