@@ -1,19 +1,27 @@
-FROM node:22.20.0-alpine3.22 AS build
+# syntax=docker/dockerfile:1
+ARG NODE_IMAGE=node:26.10.0-alpine3.24
 
-RUN npm install -g pnpm
+FROM ${NODE_IMAGE} AS build
 
-# Move files into the image and install
+# Corepack is no longer bundled with Node 25+, so install a pinned pnpm directly
+RUN npm install -g pnpm@12.9.1
+
 WORKDIR /app
-COPY ./service ./
-RUN pnpm install --production --frozen-lockfile > /dev/null
+
+# Install deps in their own layer so source-only changes don't trigger a reinstall
+COPY service/package.json service/pnpm-lock.yaml service/pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+    pnpm install --prod --frozen-lockfile
+
+COPY service/src ./src
 
 # Uses assets from build stage to reduce build size
-FROM node:22.20.0-alpine3.22
+FROM ${NODE_IMAGE}
 
-RUN apk add --update dumb-init
-RUN apk add sqlite
+# dumb-init: avoid zombie processes, handle signal forwarding
+# sqlite: for poking at the PDS databases over `fly ssh console`
+RUN apk add --no-cache dumb-init sqlite
 
-# Avoid zombie processes, handle signal forwarding
 ENTRYPOINT ["dumb-init", "--"]
 
 WORKDIR /app
@@ -22,7 +30,7 @@ COPY --from=build /app /app
 EXPOSE 3000
 ENV PDS_PORT=3000
 ENV NODE_ENV=production
-# potential perf issues w/ io_uring on this version of node
+# potential perf issues w/ io_uring (matches upstream bluesky-social/pds image)
 ENV UV_USE_IO_URING=0
 
 CMD ["node", "--enable-source-maps", "src/index.ts"]

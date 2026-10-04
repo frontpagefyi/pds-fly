@@ -11,7 +11,9 @@
     "erasableSyntaxOnly": true,
     "checkJs": true,
     "allowJs": true,
-    "noUncheckedIndexedAccess": true
+    "noUncheckedIndexedAccess": true,
+    // Upstream @atproto .d.ts files have type errors we can't fix
+    "skipLibCheck": true
   },
   "include": ["src"]
 }
