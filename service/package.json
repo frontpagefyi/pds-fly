@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@atproto/pds": "^0.4.219"
+    "@atproto/pds": "^0.5.37"
   },
   "devDependencies": {
     "@types/express": "4.17.17",
