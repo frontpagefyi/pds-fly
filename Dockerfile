@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG NODE_IMAGE=node:26.12.1-alpine3.24
+ARG NODE_IMAGE=node:26.15.0-alpine3.25
 
 FROM ${NODE_IMAGE} AS build
 

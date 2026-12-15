@@ -2,3 +2,5 @@ allowBuilds:
   better-sqlite3: true
   core-js: false
   protobufjs: false
+minimumReleaseAgeExclude:
+  - '@atproto/pds@0.7.1'
