@@ -35,6 +35,6 @@ ENV UV_USE_IO_URING=0
 
 CMD ["node", "--enable-source-maps", "src/index.ts"]
 
-LABEL org.opencontainers.image.source=https://github.com/likeandscribe/pds-fly
+LABEL org.opencontainers.image.source=https://github.com/frontpagefyi/pds-fly
 LABEL org.opencontainers.image.description="AT Protocol PDS"
 LABEL org.opencontainers.image.licenses=MIT
